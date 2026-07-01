@@ -1,0 +1,9 @@
+{
+  "name": "ledger-moodle-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Moodle assignment, due-date, and grade tracker installable to your iPhone home screen.",
+  "engines": {
+    "node": ">=18"
+  }
+}

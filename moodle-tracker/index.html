@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Ledger — Moodle Tracker</title>
+
+<!-- iPhone "Add to Home Screen" support -->
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Ledger" />
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+<link rel="icon" href="/icons/favicon-32.png" />
+<link rel="manifest" href="/manifest.json" />
+<meta name="theme-color" content="#1B2430" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ===================== LOGIN VIEW ===================== -->
+  <section id="view-login" class="view">
+    <div class="login-card">
+      <div class="brand">
+        <span class="brand-mark">✓</span>
+        <h1>Ledger</h1>
+      </div>
+      <p class="tagline">Your Moodle, kept like a proper gradebook.</p>
+
+      <form id="login-form">
+        <label>
+          <span>Moodle site address</span>
+          <input type="text" id="moodleUrl" placeholder="school.moodle.com" autocapitalize="none" autocorrect="off" required />
+        </label>
+        <label>
+          <span>Username</span>
+          <input type="text" id="username" autocapitalize="none" autocorrect="off" required />
+        </label>
+        <label>
+          <span>Password</span>
+          <input type="password" id="password" required />
+        </label>
+        <button type="submit" id="login-btn">Sign in</button>
+        <p class="error" id="login-error" hidden></p>
+      </form>
+
+      <p class="fine-print">
+        Your password is sent once to your own Moodle site to get a login token — the same way the official Moodle app signs you in. We never store your password.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== DASHBOARD VIEW ===================== -->
+  <section id="view-dashboard" class="view" hidden>
+    <header class="topbar">
+      <div class="topbar-title">
+        <span class="brand-mark small">✓</span>
+        <h1>Ledger</h1>
+      </div>
+      <button id="refresh-btn" class="icon-btn" title="Refresh" aria-label="Refresh">↻</button>
+      <button id="logout-btn" class="icon-btn" title="Sign out" aria-label="Sign out">⏻</button>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="due">Due dates</button>
+      <button class="tab" data-tab="grades">Grades</button>
+      <button class="tab" data-tab="courses">Courses</button>
+    </nav>
+
+    <main id="content">
+      <div id="tab-due" class="tab-panel"></div>
+      <div id="tab-grades" class="tab-panel" hidden></div>
+      <div id="tab-courses" class="tab-panel" hidden></div>
+    </main>
+
+    <p class="sync-line" id="sync-line"></p>
+  </section>
+
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

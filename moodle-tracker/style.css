@@ -1,0 +1,344 @@
+:root {
+  --ink: #1B2430;
+  --ink-2: #242F3E;
+  --paper: #F7F4EC;
+  --paper-dim: #EAE5D8;
+  --red: #C1502E;
+  --amber: #F2C14E;
+  --sage: #6B8F71;
+  --line: rgba(247, 244, 236, 0.14);
+
+  --serif: 'Source Serif 4', Georgia, serif;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+button, input {
+  font-family: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.view { min-height: 100dvh; }
+.view[hidden] { display: none; }
+
+/* ---------- Brand ---------- */
+.brand, .topbar-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.brand-mark {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  color: var(--red);
+  border: 1.5px solid var(--red);
+  border-radius: 50%;
+  width: 1.7em;
+  height: 1.7em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-8deg);
+  flex-shrink: 0;
+}
+.brand-mark.small { font-size: 1.1rem; }
+.brand h1, .topbar-title h1 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.6rem;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.topbar-title h1 { font-size: 1.25rem; }
+
+/* ---------- Login ---------- */
+#view-login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 32px 28px 24px;
+}
+.tagline {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--paper-dim);
+  margin: 6px 0 32px;
+  font-size: 1.05rem;
+}
+#login-form label {
+  display: block;
+  margin-bottom: 18px;
+}
+#login-form label span {
+  display: block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--paper-dim);
+  margin-bottom: 6px;
+}
+#login-form input {
+  width: 100%;
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 13px 14px;
+  font-size: 1rem;
+}
+#login-form input:focus {
+  border-color: var(--amber);
+}
+#login-btn {
+  width: 100%;
+  margin-top: 8px;
+  background: var(--red);
+  color: var(--paper);
+  border: none;
+  border-radius: 8px;
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+#login-btn:active { opacity: 0.8; }
+#login-btn:disabled { opacity: 0.5; }
+.error {
+  color: var(--red);
+  background: rgba(193, 80, 46, 0.12);
+  border: 1px solid rgba(193, 80, 46, 0.4);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.88rem;
+  margin-top: 14px;
+}
+.fine-print {
+  font-size: 0.76rem;
+  color: var(--paper-dim);
+  opacity: 0.7;
+  line-height: 1.5;
+  margin-top: 28px;
+}
+
+/* ---------- Dashboard ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px 12px;
+}
+.topbar-title { flex: 1; }
+.icon-btn {
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  color: var(--paper);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.icon-btn:active { background: var(--paper-dim); color: var(--ink); }
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+.tab {
+  background: none;
+  border: none;
+  color: var(--paper-dim);
+  padding: 10px 14px 12px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.tab.active {
+  color: var(--paper);
+  border-bottom-color: var(--red);
+}
+
+#content { padding: 18px 16px 40px; max-width: 720px; margin: 0 auto; }
+.tab-panel[hidden] { display: none; }
+
+.sync-line {
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--paper-dim);
+  opacity: 0.6;
+  font-family: var(--mono);
+  padding-bottom: 20px;
+}
+
+/* ---------- Day groups (due dates) ---------- */
+.day-group { margin-bottom: 22px; }
+.day-label {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--amber);
+  margin: 0 0 8px 2px;
+}
+.day-label.overdue-label { color: var(--red); }
+
+.entry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--amber);
+  border-radius: 6px;
+  padding: 13px 14px;
+  margin-bottom: 8px;
+}
+.entry.overdue { border-left-color: var(--red); }
+.entry-body { flex: 1; min-width: 0; }
+.entry-name {
+  font-weight: 500;
+  font-size: 0.96rem;
+  margin: 0 0 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.entry-course {
+  font-size: 0.78rem;
+  color: var(--paper-dim);
+  opacity: 0.85;
+}
+.entry-time {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--paper-dim);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.entry.overdue .entry-time { color: var(--red); }
+
+/* ---------- Grades ---------- */
+.course-block {
+  margin-bottom: 22px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.course-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: var(--ink-2);
+}
+.course-block-header h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1rem;
+  margin: 0;
+}
+.grade-mark {
+  font-family: var(--mono);
+  font-weight: 600;
+  color: var(--red);
+  border: 2px solid var(--red);
+  border-radius: 50%;
+  min-width: 2.4em;
+  height: 2.4em;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  transform: rotate(-4deg);
+}
+.grade-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+  font-size: 0.88rem;
+}
+.grade-row .item-name { color: var(--paper); }
+.grade-row .item-grade {
+  font-family: var(--mono);
+  color: var(--amber);
+  white-space: nowrap;
+}
+
+/* ---------- Courses ---------- */
+.course-card {
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+.course-card h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1rem;
+  margin: 0 0 4px;
+}
+.course-card .short {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--paper-dim);
+}
+
+/* ---------- Empty states ---------- */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--paper-dim);
+}
+.empty-state .mark {
+  font-family: var(--serif);
+  font-size: 2rem;
+  color: var(--sage);
+  display: block;
+  margin-bottom: 10px;
+}
+.empty-state p { font-size: 0.9rem; margin: 0; line-height: 1.5; }
+
+.loading {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--paper-dim);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+}
